@@ -17,7 +17,29 @@
       --wa: #16a34a;
       --wa-dark: #15803d;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --hero-bg: linear-gradient(135deg, #0b2d4d 0%, #0f4c81 62%, #1769aa 100%);
+      --hero-shadow: 0 16px 36px rgba(11, 45, 77, 0.2);
+      --glow-1: rgba(15, 76, 129, 0.09);
+      --glow-2: rgba(22, 163, 74, 0.07);
       --radius: 18px;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0b111a;
+      --surface: #131c29;
+      --surface-soft: #1b2738;
+      --text: #f1f5f9;
+      --muted: #9fb0c6;
+      --border: #26354a;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      --wa: #22c55e;
+      --wa-dark: #16a34a;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --hero-bg: linear-gradient(135deg, #091829 0%, #112d4e 62%, #18426e 100%);
+      --hero-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      --glow-1: rgba(59, 130, 246, 0.14);
+      --glow-2: rgba(34, 197, 94, 0.09);
     }
 
     * {
@@ -28,33 +50,34 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(15, 76, 129, 0.09), transparent 42%),
-        radial-gradient(circle at top left, rgba(22, 163, 74, 0.07), transparent 36%),
+        radial-gradient(circle at top right, var(--glow-1), transparent 42%),
+        radial-gradient(circle at top left, var(--glow-2), transparent 36%),
         var(--bg);
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
-      padding: 18px 14px 40px;
+      padding: 18px 14px 44px;
     }
 
     .hero {
-      background: linear-gradient(135deg, #0b2d4d 0%, #0f4c81 62%, #1769aa 100%);
+      background: var(--hero-bg);
       color: #fff;
       border-radius: 24px;
       padding: 22px 20px;
-      box-shadow: 0 16px 36px rgba(11, 45, 77, 0.2);
+      box-shadow: var(--hero-shadow);
     }
 
     .hero-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -67,24 +90,33 @@
       letter-spacing: 0.02em;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
     }
 
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-switch,
     .lang-switch {
       display: inline-flex;
-      background: rgba(7, 24, 41, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(7, 24, 41, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 12px;
       padding: 3px;
       gap: 2px;
     }
 
+    .theme-btn,
     .lang-btn {
       appearance: none;
       border: 0;
       background: transparent;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.85);
       font-size: 12px;
       font-weight: 700;
       padding: 6px 10px;
@@ -93,6 +125,7 @@
       transition: background 0.18s ease, color 0.18s ease;
     }
 
+    .theme-btn.active,
     .lang-btn.active {
       background: #ffffff;
       color: #0b2d4d;
@@ -108,20 +141,65 @@
 
     .subtitle {
       margin: 0;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       font-size: 14px;
     }
 
-    .toolbar {
-      margin-top: 16px;
+    .notice-card {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
       display: flex;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    .search-wrap {
-      position: relative;
-      flex: 1 1 260px;
+    .notice-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .notice-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .notice-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .notice-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .notice-link:hover {
+      background: var(--accent-dark);
+    }
+
+    .toolbar {
+      margin-top: 12px;
     }
 
     .search-input {
@@ -147,7 +225,7 @@
       gap: 12px;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 660px) {
       .grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -197,6 +275,39 @@
       color: var(--text);
     }
 
+    .info-box {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .contact-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-sub {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-sub:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .sub-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     .phone-row {
       display: flex;
       align-items: center;
@@ -204,11 +315,11 @@
       gap: 8px;
       background: var(--surface-soft);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 12px;
     }
 
     .phone-text {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--text);
@@ -217,7 +328,7 @@
     .copy-btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
       font-size: 12px;
       font-weight: 600;
@@ -238,9 +349,9 @@
       justify-content: center;
       gap: 6px;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       transition: transform 0.12s ease, background 0.15s ease;
     }
@@ -312,21 +423,42 @@
   <main class="container">
     <section class="hero">
       <div class="hero-top">
-        <span class="badge" id="badgeText">Тұрғындар анықтамалығы</span>
-        <div class="lang-switch" role="group" aria-label="Language selector">
-          <button type="button" class="lang-btn" data-lang="kk">ҚАЗ</button>
-          <button type="button" class="lang-btn active" data-lang="ru">РУС</button>
-          <button type="button" class="lang-btn" data-lang="en">ENG</button>
+        <span class="badge" id="badgeText">Справочник жителей</span>
+        <div class="controls">
+          <div class="theme-switch" role="group" aria-label="Theme selector">
+            <button type="button" class="theme-btn active" data-theme="light" id="themeLightBtn">☀️ День</button>
+            <button type="button" class="theme-btn" data-theme="dark" id="themeDarkBtn">🌙 Ночь</button>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Language selector">
+            <button type="button" class="lang-btn" data-lang="kk">ҚАЗ</button>
+            <button type="button" class="lang-btn active" data-lang="ru">РУС</button>
+            <button type="button" class="lang-btn" data-lang="en">ENG</button>
+          </div>
         </div>
       </div>
       <h1 id="orgTitle">ОСИ «Кеңдала 1-2021»</h1>
-      <p class="subtitle" id="orgSubtitle">Быстрая связь с аварийными службами, мастерами и обслуживанием дома.</p>
+      <p class="subtitle" id="orgSubtitle">Быстрая связь с председателем, аварийными службами и мастерами дома.</p>
+    </section>
+
+    <section class="notice-card" aria-label="Hot water readings">
+      <div class="notice-left">
+        <div class="icon-box">🎛️</div>
+        <div>
+          <div class="notice-title" id="gvsTitle">Показание ГВС передается по ссылке АО «Астана - Теплотранзит»</div>
+          <div class="notice-sub" id="gvsSub">Онлайн-передача показаний горячего водоснабжения</div>
+        </div>
+      </div>
+      <a
+        class="notice-link"
+        id="gvsLink"
+        href="https://teplotransit.sentiogroup.kz/p/b5494f31b4787877296510e762bfa60f"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Открыть форму ↗</a>
     </section>
 
     <div class="toolbar">
-      <div class="search-wrap">
-        <input id="searchInput" class="search-input" type="search" autocomplete="off" />
-      </div>
+      <input id="searchInput" class="search-input" type="search" autocomplete="off" />
     </div>
 
     <section id="cardsGrid" class="grid" aria-live="polite"></section>
@@ -340,19 +472,19 @@
   <script>
     const CONTACTS = [
       {
-        id: "elevator",
-        icon: "🛗",
-        displayPhone: "+7 701 807 5110",
-        rawPhone: "77018075110",
+        id: "chairman",
+        icon: "👔",
+        kind: "info",
         labels: {
-          kk: { role: "Лифт қызметі", name: "Лифт диспетчері" },
-          ru: { role: "Лифтовая служба", name: "Диспетчер лифта" },
-          en: { role: "Elevator Service", name: "Elevator Dispatcher" }
+          kk: { role: "Басқару", name: "Төраға", info: "Үй мәселелері бойынша байланыс ОСИ чаты/кеңсесі арқылы." },
+          ru: { role: "Руководство", name: "Председатель", info: "Вопросы по управлению домом — через чат ОСИ или правление." },
+          en: { role: "Management", name: "Chairman", info: "Building management inquiries via the OSI board or resident chat." }
         }
       },
       {
         id: "intercom",
         icon: "🔔",
+        kind: "single",
         displayPhone: "+77787666777",
         rawPhone: "77787666777",
         labels: {
@@ -362,8 +494,21 @@
         }
       },
       {
+        id: "elevator",
+        icon: "🛗",
+        kind: "single",
+        displayPhone: "+7 701 807 5110",
+        rawPhone: "77018075110",
+        labels: {
+          kk: { role: "Лифт қызметі", name: "Лифт диспетчері" },
+          ru: { role: "Лифтовая служба", name: "Диспетчер лифта" },
+          en: { role: "Elevator Service", name: "Elevator Dispatcher" }
+        }
+      },
+      {
         id: "cameras",
         icon: "📹",
+        kind: "single",
         displayPhone: "+7 707 141 1424",
         rawPhone: "77071411424",
         labels: {
@@ -373,57 +518,48 @@
         }
       },
       {
-        id: "plumber1",
+        id: "plumbers",
         icon: "🔧",
-        displayPhone: "+7 708 190 1709",
-        rawPhone: "77081901709",
+        kind: "group",
         labels: {
-          kk: { role: "Сантехника", name: "Бауыржан (сантехник)" },
-          ru: { role: "Сантехника", name: "Бауыржан (сантехник)" },
-          en: { role: "Plumbing", name: "Bauyrzhan (Plumber)" }
-        }
-      },
-      {
-        id: "plumber2",
-        icon: "🚰",
-        displayPhone: "+7 702 705 3666",
-        rawPhone: "77027053666",
-        labels: {
-          kk: { role: "Сантехника", name: "Тимур (сантехник)" },
-          ru: { role: "Сантехника", name: "Тимур (сантехник)" },
-          en: { role: "Plumbing", name: "Timur (Plumber)" }
-        }
+          kk: { role: "Сантехника", name: "Сантехниктер" },
+          ru: { role: "Сантехника", name: "Сантехники" },
+          en: { role: "Plumbing", name: "Plumbers" }
+        },
+        members: [
+          {
+            displayPhone: "+7 702 705 3666",
+            rawPhone: "77027053666",
+            labels: { kk: "Тимур", ru: "Тимур сантехник", en: "Timur (Plumber)" }
+          },
+          {
+            displayPhone: "+7 708 190 1709",
+            rawPhone: "77081901709",
+            labels: { kk: "Бауыржан", ru: "Бауыржан сантехник", en: "Bauyrzhan (Plumber)" }
+          }
+        ]
       },
       {
         id: "electrician",
         icon: "⚡",
+        kind: "single",
         displayPhone: "+7 701 748 2501",
         rawPhone: "77017482501",
         labels: {
           kk: { role: "Электр желісі", name: "Владимир (электрик)" },
-          ru: { role: "Электромонтаж", name: "Владимир (электрик)" },
+          ru: { role: "Электромонтаж", name: "Электрик Владимир" },
           en: { role: "Electrical", name: "Vladimir (Electrician)" }
-        }
-      },
-      {
-        id: "meters",
-        icon: "🎛️",
-        displayPhone: "+7 707 022 5289",
-        rawPhone: "77070225289",
-        labels: {
-          kk: { role: "Су есептегіштер", name: "ЫС және СС көрсеткіші — Гүлжан" },
-          ru: { role: "Счётчики воды", name: "Показание ХВС и ГВС — Гульжан" },
-          en: { role: "Water Meters", name: "Cold & Hot Water Readings — Gulzhan" }
         }
       },
       {
         id: "police",
         icon: "🛡️",
+        kind: "single",
         displayPhone: "+7778 239 9413",
         rawPhone: "77782399413",
         labels: {
           kk: { role: "Құқық тәртібі", name: "Абай (учаскелік)" },
-          ru: { role: "Правопорядок", name: "Абай (участковый)" },
+          ru: { role: "Правопорядок", name: "Абай участковый" },
           en: { role: "Public Safety", name: "Abay (District Police Officer)" }
         }
       }
@@ -434,7 +570,12 @@
         htmlLang: "kk",
         badge: "Тұрғындар анықтамалығы",
         title: "ОСИ «Кеңдала 1-2021»",
-        subtitle: "Үй қызметтерімен, шеберлермен және шұғыл байланыс орталығымен жедел хабарласу.",
+        subtitle: "Төрағамен, қызметтермен және шеберлермен жедел байланыс.",
+        themeLight: "☀️ Күндіз",
+        themeDark: "🌙 Түн",
+        gvsTitle: "ЫС көрсеткіші «Астана - Теплотранзит» АҚ сілтемесі арқылы беріледі",
+        gvsSub: "Ыстық су есептегішін онлайн тапсыру",
+        gvsLink: "Сілтемеге өту ↗",
         searchPlaceholder: "Қызмет, маман немесе нөмір бойынша іздеу...",
         call: "Қоңырау",
         whatsapp: "WhatsApp",
@@ -447,7 +588,12 @@
         htmlLang: "ru",
         badge: "Справочник жителей",
         title: "ОСИ «Кеңдала 1-2021»",
-        subtitle: "Быстрая связь с аварийными службами, мастерами и обслуживанием дома.",
+        subtitle: "Быстрая связь с председателем, аварийными службами и мастерами дома.",
+        themeLight: "☀️ День",
+        themeDark: "🌙 Ночь",
+        gvsTitle: "Показание ГВС передается по ссылке АО «Астана - Теплотранзит»",
+        gvsSub: "Онлайн-передача показаний горячего водоснабжения",
+        gvsLink: "Открыть форму ↗",
         searchPlaceholder: "Поиск по службе, мастеру или номеру...",
         call: "Позвонить",
         whatsapp: "WhatsApp",
@@ -460,7 +606,12 @@
         htmlLang: "en",
         badge: "Resident Directory",
         title: "OSI «Kendala 1-2021»",
-        subtitle: "Quick contact list for building maintenance, technicians, and local services.",
+        subtitle: "Quick contact list for the chairman, maintenance, and technicians.",
+        themeLight: "☀️ Day",
+        themeDark: "🌙 Night",
+        gvsTitle: "Hot water readings are submitted via JSC «Astana - Teplotransit»",
+        gvsSub: "Online hot water meter submission link",
+        gvsLink: "Open form ↗",
         searchPlaceholder: "Search by service, specialist, or phone number...",
         call: "Call",
         whatsapp: "WhatsApp",
@@ -473,6 +624,9 @@
 
     let currentLang = localStorage.getItem("kendala_lang") || "ru";
     if (!UI[currentLang]) currentLang = "ru";
+
+    let currentTheme = localStorage.getItem("kendala_theme") || "light";
+    if (currentTheme !== "dark" && currentTheme !== "light") currentTheme = "light";
 
     const gridEl = document.getElementById("cardsGrid");
     const emptyEl = document.getElementById("emptyState");
@@ -494,14 +648,38 @@
         .replace(/"/g, "&quot;");
     }
 
+    function renderPhoneBlock(displayPhone, rawPhone, t, labelText) {
+      const telHref = `tel:+${rawPhone}`;
+      const waHref = `https://wa.me/${rawPhone}`;
+      return `
+        <div class="contact-sub">
+          ${labelText ? `<div class="sub-label">${escapeHtml(labelText)}</div>` : ""}
+          <div class="phone-row">
+            <span class="phone-text">${escapeHtml(displayPhone)}</span>
+            <button type="button" class="copy-btn" data-copy="${escapeHtml(displayPhone)}">${escapeHtml(t.copy)}</button>
+          </div>
+          <div class="actions">
+            <a class="btn btn-call" href="${telHref}">📞 ${escapeHtml(t.call)}</a>
+            <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">💬 ${escapeHtml(t.whatsapp)}</a>
+          </div>
+        </div>
+      `;
+    }
+
     function render() {
       const t = UI[currentLang];
       document.documentElement.lang = t.htmlLang;
       document.title = t.title;
+      document.body.dataset.theme = currentTheme;
 
       document.getElementById("badgeText").textContent = t.badge;
       document.getElementById("orgTitle").textContent = t.title;
       document.getElementById("orgSubtitle").textContent = t.subtitle;
+      document.getElementById("themeLightBtn").textContent = t.themeLight;
+      document.getElementById("themeDarkBtn").textContent = t.themeDark;
+      document.getElementById("gvsTitle").textContent = t.gvsTitle;
+      document.getElementById("gvsSub").textContent = t.gvsSub;
+      document.getElementById("gvsLink").textContent = t.gvsLink;
       document.getElementById("footerNote").textContent = t.footer;
       searchEl.placeholder = t.searchPlaceholder;
       emptyEl.textContent = t.empty;
@@ -510,20 +688,31 @@
         btn.classList.toggle("active", btn.dataset.lang === currentLang);
       });
 
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === currentTheme);
+      });
+
       const q = searchEl.value.trim().toLowerCase();
       const filtered = CONTACTS.filter((item) => {
-        const allText = [
-          item.displayPhone,
-          item.rawPhone,
+        const parts = [
+          item.displayPhone || "",
+          item.rawPhone || "",
           item.labels.kk.role,
           item.labels.kk.name,
+          item.labels.kk.info || "",
           item.labels.ru.role,
           item.labels.ru.name,
+          item.labels.ru.info || "",
           item.labels.en.role,
-          item.labels.en.name
-        ]
-          .join(" ")
-          .toLowerCase();
+          item.labels.en.name,
+          item.labels.en.info || ""
+        ];
+        if (item.members) {
+          item.members.forEach((m) => {
+            parts.push(m.displayPhone, m.rawPhone, m.labels.kk, m.labels.ru, m.labels.en);
+          });
+        }
+        const allText = parts.join(" ").toLowerCase();
         return !q || allText.includes(q);
       });
 
@@ -537,8 +726,18 @@
       gridEl.innerHTML = filtered
         .map((item) => {
           const lbl = item.labels[currentLang];
-          const telHref = `tel:+${item.rawPhone}`;
-          const waHref = `https://wa.me/${item.rawPhone}`;
+          let bodyHtml = "";
+
+          if (item.kind === "info") {
+            bodyHtml = `<div class="info-box">${escapeHtml(lbl.info || "")}</div>`;
+          } else if (item.kind === "group") {
+            bodyHtml = `<div class="contact-group">${item.members
+              .map((m) => renderPhoneBlock(m.displayPhone, m.rawPhone, t, m.labels[currentLang]))
+              .join("")}</div>`;
+          } else {
+            bodyHtml = renderPhoneBlock(item.displayPhone, item.rawPhone, t, "");
+          }
+
           return `
             <article class="card">
               <div class="card-head">
@@ -548,14 +747,7 @@
                   <h2 class="name">${escapeHtml(lbl.name)}</h2>
                 </div>
               </div>
-              <div class="phone-row">
-                <span class="phone-text">${escapeHtml(item.displayPhone)}</span>
-                <button type="button" class="copy-btn" data-copy="${escapeHtml(item.displayPhone)}">${escapeHtml(t.copy)}</button>
-              </div>
-              <div class="actions">
-                <a class="btn btn-call" href="${telHref}">📞 ${escapeHtml(t.call)}</a>
-                <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">💬 ${escapeHtml(t.whatsapp)}</a>
-              </div>
+              ${bodyHtml}
             </article>
           `;
         })
@@ -566,6 +758,14 @@
       btn.addEventListener("click", () => {
         currentLang = btn.dataset.lang;
         localStorage.setItem("kendala_lang", currentLang);
+        render();
+      });
+    });
+
+    document.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTheme = btn.dataset.theme;
+        localStorage.setItem("kendala_theme", currentTheme);
         render();
       });
     });
