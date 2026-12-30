@@ -224,132 +224,6 @@
       background: var(--accent-dark);
     }
 
-    .feed-section {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .feed-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .feed-heading {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .feed-tabs {
-      display: inline-flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .feed-tab {
-      -webkit-appearance: none;
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .feed-tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .feed-list {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scroll-snap-type: x proximity;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .feed-post {
-      flex: 0 0 min(300px, 84%);
-      scroll-snap-align: start;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .feed-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .feed-author {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .feed-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      flex: 0 0 34px;
-    }
-
-    .feed-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .feed-time {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .feed-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .feed-text {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text);
-    }
-
     .toolbar {
       margin-top: 12px;
     }
@@ -597,18 +471,6 @@
       </div>
     </section>
 
-    <section class="feed-section" aria-label="Community feed">
-      <div class="feed-header">
-        <h2 class="feed-heading" id="feedHeading">Лента дома</h2>
-        <div class="feed-tabs" role="tablist">
-          <button type="button" class="feed-tab active" data-feed="all" id="feedTabAll">Все</button>
-          <button type="button" class="feed-tab" data-feed="gvs" id="feedTabGvs">ГВС</button>
-          <button type="button" class="feed-tab" data-feed="ops" id="feedTabOps">Сервис</button>
-        </div>
-      </div>
-      <div id="feedList" class="feed-list"></div>
-    </section>
-
     <div class="toolbar">
       <input id="searchInput" class="search-input" type="search" autocomplete="off" />
     </div>
@@ -624,48 +486,6 @@
   <script>
     const GVS_URL = "https://teplotransit.sentiogroup.kz/p/b5494f31b4787877296510e762bfa60f";
 
-    const FEED_POSTS = [
-      {
-        id: "p1",
-        category: "gvs",
-        avatar: "ГВС",
-        time: { kk: "Тұрақты", ru: "Актуально", en: "Pinned" },
-        tag: { kk: "Есептегіш", ru: "Показания", en: "Meters" },
-        author: { kk: "ОСИ «Кеңдала 1-2021»", ru: "ОСИ «Кеңдала 1-2021»", en: "OSI «Kendala 1-2021»" },
-        text: {
-          kk: "ЫС көрсеткіштерін «Астана - Теплотранзит» АҚ формасы арқылы онлайн тапсырыңыз.",
-          ru: "Передавайте показания ГВС онлайн через форму АО «Астана - Теплотранзит» по кнопке выше.",
-          en: "Submit hot water readings online via the JSC «Astana - Teplotransit» form above."
-        }
-      },
-      {
-        id: "p2",
-        category: "ops",
-        avatar: "М",
-        time: { kk: "Байланыс", ru: "Связь", en: "Contact" },
-        tag: { kk: "Төраға", ru: "Правление", en: "Board" },
-        author: { kk: "Мөлдір", ru: "Мөлдір", en: "Moldir" },
-        text: {
-          kk: "Үй жиналыстары, күзет және ағымдағы мәселелер бойынша төрағаға қоңырау шалыңыз немесе WhatsApp-қа жазыңыз.",
-          ru: "По общим вопросам дома, охране и собраниям можно позвонить или написать в WhatsApp.",
-          en: "For general building topics, security, and meetings, call or message on WhatsApp."
-        }
-      },
-      {
-        id: "p3",
-        category: "ops",
-        avatar: "24/7",
-        time: { kk: "Тәулік бойы", ru: "24/7", en: "24/7" },
-        tag: { kk: "Шеберлер", ru: "Мастера", en: "Services" },
-        author: { kk: "Техникалық бөлім", ru: "Технический блок", en: "Maintenance" },
-        text: {
-          kk: "Лифт, домофон, бейнебақылау, сантехниктер (Тимур, Бауыржан) және электрик Владимир карточкалары төменде.",
-          ru: "Карточки лифта, домофона, камер, сантехников (Тимур и Бауыржан) и электрика Владимира — ниже.",
-          en: "Elevator, intercom, CCTV, plumbers (Timur & Bauyrzhan), and electrician Vladimir are listed below."
-        }
-      }
-    ];
-
     const CONTACTS = [
       {
         id: "chairman",
@@ -673,9 +493,9 @@
         displayPhone: "+77066090979",
         rawPhone: "77066090979",
         labels: {
-          kk: { role: "Төраға", name: "Мөлдір" },
-          ru: { role: "Председатель", name: "Мөлдір" },
-          en: { role: "Chairman", name: "Moldir" }
+          kk: { role: "", name: "Төраға Мөлдір" },
+          ru: { role: "", name: "Председатель Мөлдір" },
+          en: { role: "", name: "Chairman Moldir" }
         }
       },
       {
@@ -750,7 +570,7 @@
         displayPhone: "+7778 239 9413",
         rawPhone: "77782399413",
         labels: {
-          kk: { role: "Құқық тәртібі", name: "Абай (учаскелік)" },
+          kk: { role: "Құқық тәртібі", name: "Абай участковый" },
           ru: { role: "Правопорядок", name: "Абай участковый" },
           en: { role: "Public Safety", name: "Abay (District Police Officer)" }
         }
@@ -768,10 +588,6 @@
         gvsTitle: "ЫС көрсеткіші «Астана - Теплотранзит» АҚ сілтемесі арқылы беріледі",
         gvsSub: "Ыстық су есептегішін онлайн тапсыру",
         gvsLink: "Сілтемеге өту ↗",
-        feedHeading: "Үй лентасы",
-        feedAll: "Барлығы",
-        feedGvs: "ЫС",
-        feedOps: "Сервис",
         searchPlaceholder: "Қызмет, маман немесе нөмір бойынша іздеу...",
         call: "Қоңырау",
         whatsapp: "WhatsApp",
@@ -790,10 +606,6 @@
         gvsTitle: "Показание ГВС передается по ссылке АО «Астана - Теплотранзит»",
         gvsSub: "Онлайн-передача показаний горячего водоснабжения",
         gvsLink: "Открыть форму ↗",
-        feedHeading: "Лента дома",
-        feedAll: "Все",
-        feedGvs: "ГВС",
-        feedOps: "Сервис",
         searchPlaceholder: "Поиск по службе, мастеру или номеру...",
         call: "Позвонить",
         whatsapp: "WhatsApp",
@@ -812,10 +624,6 @@
         gvsTitle: "Hot water readings are submitted via JSC «Astana - Teplotransit»",
         gvsSub: "Online hot water meter submission link",
         gvsLink: "Open form ↗",
-        feedHeading: "Community Feed",
-        feedAll: "All",
-        feedGvs: "Hot Water",
-        feedOps: "Services",
         searchPlaceholder: "Search by service, specialist, or phone number...",
         call: "Call",
         whatsapp: "WhatsApp",
@@ -848,9 +656,6 @@
     let currentTheme = storageGet("kendala_theme") || "light";
     if (currentTheme !== "dark" && currentTheme !== "light") currentTheme = "light";
 
-    let currentFeed = "all";
-
-    const feedEl = document.getElementById("feedList");
     const gridEl = document.getElementById("cardsGrid");
     const emptyEl = document.getElementById("emptyState");
     const searchEl = document.getElementById("searchInput");
@@ -898,27 +703,21 @@
       }
     }
 
-    function renderFeed() {
-      const items = FEED_POSTS.filter((p) => currentFeed === "all" || p.category === currentFeed);
-      feedEl.innerHTML = items
-        .map(
-          (p) => `
-            <article class="feed-post">
-              <div class="feed-meta">
-                <div class="feed-author">
-                  <div class="feed-avatar">${escapeHtml(p.avatar)}</div>
-                  <div>
-                    <div class="feed-name">${escapeHtml(p.author[currentLang])}</div>
-                    <div class="feed-time">${escapeHtml(p.time[currentLang])}</div>
-                  </div>
-                </div>
-                <span class="feed-tag">${escapeHtml(p.tag[currentLang])}</span>
-              </div>
-              <p class="feed-text">${escapeHtml(p.text[currentLang])}</p>
-            </article>
-          `
-        )
-        .join("");
+    function renderPhoneBlock(displayPhone, rawPhone, t) {
+      const telHref = `tel:+${rawPhone}`;
+      const waHref = `https://wa.me/${rawPhone}`;
+      return `
+        <div class="contact-sub">
+          <div class="phone-row">
+            <span class="phone-text">${escapeHtml(displayPhone)}</span>
+            <button type="button" class="copy-btn" data-copy="${escapeHtml(displayPhone)}">${escapeHtml(t.copy)}</button>
+          </div>
+          <div class="actions">
+            <a class="btn btn-call" href="${telHref}">📞 ${escapeHtml(t.call)}</a>
+            <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">💬 ${escapeHtml(t.whatsapp)}</a>
+          </div>
+        </div>
+      `;
     }
 
     function render() {
@@ -941,10 +740,6 @@
       document.getElementById("gvsLink").href = GVS_URL;
       document.getElementById("copyGvsBtn").textContent = t.copy;
       document.getElementById("copyGvsBtn").setAttribute("data-copy", GVS_URL);
-      document.getElementById("feedHeading").textContent = t.feedHeading;
-      document.getElementById("feedTabAll").textContent = t.feedAll;
-      document.getElementById("feedTabGvs").textContent = t.feedGvs;
-      document.getElementById("feedTabOps").textContent = t.feedOps;
       document.getElementById("footerNote").textContent = t.footer;
       searchEl.placeholder = t.searchPlaceholder;
       emptyEl.textContent = t.empty;
@@ -957,27 +752,19 @@
         btn.classList.toggle("active", btn.dataset.theme === currentTheme);
       });
 
-      document.querySelectorAll(".feed-tab").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.feed === currentFeed);
-      });
-
-      renderFeed();
-
       const q = searchEl.value.trim().toLowerCase();
       const filtered = CONTACTS.filter((item) => {
-        const allText = [
-          item.displayPhone,
-          item.rawPhone,
+        const parts = [
+          item.displayPhone || "",
+          item.rawPhone || "",
           item.labels.kk.role,
           item.labels.kk.name,
           item.labels.ru.role,
           item.labels.ru.name,
           item.labels.en.role,
           item.labels.en.name
-        ]
-          .join(" ")
-          .toLowerCase();
-        return !q || allText.includes(q);
+        ];
+        return !q || parts.join(" ").toLowerCase().includes(q);
       });
 
       if (!filtered.length) {
@@ -990,28 +777,18 @@
       gridEl.innerHTML = filtered
         .map((item) => {
           const lbl = item.labels[currentLang];
-          const telHref = `tel:+${item.rawPhone}`;
-          const waHref = `https://wa.me/${item.rawPhone}`;
           const iconHtml = item.icon ? `<div class="icon-box">${item.icon}</div>` : "";
+          const roleHtml = lbl.role ? `<div class="role">${escapeHtml(lbl.role)}</div>` : "";
           return `
             <article class="card">
               <div class="card-head">
                 ${iconHtml}
                 <div>
-                  <div class="role">${escapeHtml(lbl.role)}</div>
+                  ${roleHtml}
                   <h2 class="name">${escapeHtml(lbl.name)}</h2>
                 </div>
               </div>
-              <div class="contact-sub">
-                <div class="phone-row">
-                  <span class="phone-text">${escapeHtml(item.displayPhone)}</span>
-                  <button type="button" class="copy-btn" data-copy="${escapeHtml(item.displayPhone)}">${escapeHtml(t.copy)}</button>
-                </div>
-                <div class="actions">
-                  <a class="btn btn-call" href="${telHref}">📞 ${escapeHtml(t.call)}</a>
-                  <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">💬 ${escapeHtml(t.whatsapp)}</a>
-                </div>
-              </div>
+              ${renderPhoneBlock(item.displayPhone, item.rawPhone, t)}
             </article>
           `;
         })
@@ -1031,16 +808,6 @@
         currentTheme = btn.dataset.theme;
         storageSet("kendala_theme", currentTheme);
         render();
-      });
-    });
-
-    document.querySelectorAll(".feed-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentFeed = btn.dataset.feed;
-        renderFeed();
-        document.querySelectorAll(".feed-tab").forEach((b) => {
-          b.classList.toggle("active", b.dataset.feed === currentFeed);
-        });
       });
     });
 
