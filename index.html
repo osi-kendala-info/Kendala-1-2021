@@ -275,14 +275,6 @@
       color: var(--text);
     }
 
-    .info-box {
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
     .contact-group {
       display: flex;
       flex-direction: column;
@@ -474,11 +466,13 @@
       {
         id: "chairman",
         icon: "👔",
-        kind: "info",
+        kind: "single",
+        displayPhone: "+77066090979",
+        rawPhone: "77066090979",
         labels: {
-          kk: { role: "Басқару", name: "Төраға", info: "Үй мәселелері бойынша байланыс ОСИ чаты/кеңсесі арқылы." },
-          ru: { role: "Руководство", name: "Председатель", info: "Вопросы по управлению домом — через чат ОСИ или правление." },
-          en: { role: "Management", name: "Chairman", info: "Building management inquiries via the OSI board or resident chat." }
+          kk: { role: "Басқару", name: "Төраға" },
+          ru: { role: "Руководство", name: "Председатель" },
+          en: { role: "Management", name: "Chairman" }
         }
       },
       {
@@ -728,9 +722,7 @@
           const lbl = item.labels[currentLang];
           let bodyHtml = "";
 
-          if (item.kind === "info") {
-            bodyHtml = `<div class="info-box">${escapeHtml(lbl.info || "")}</div>`;
-          } else if (item.kind === "group") {
+          if (item.kind === "group") {
             bodyHtml = `<div class="contact-group">${item.members
               .map((m) => renderPhoneBlock(m.displayPhone, m.rawPhone, t, m.labels[currentLang]))
               .join("")}</div>`;
