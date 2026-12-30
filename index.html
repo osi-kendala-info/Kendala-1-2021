@@ -493,9 +493,9 @@
         displayPhone: "+77066090979",
         rawPhone: "77066090979",
         labels: {
-          kk: { role: "", name: "Төраға Мөлдір" },
-          ru: { role: "", name: "Председатель Мөлдір" },
-          en: { role: "", name: "Chairman Moldir" }
+          kk: { role: "Төраға", name: "Мөлдір" },
+          ru: { role: "Председатель", name: "Мөлдір" },
+          en: { role: "Chairman", name: "Мөлдір" }
         }
       },
       {
@@ -544,7 +544,7 @@
       },
       {
         id: "plumber_bauyrzhan",
-        icon: "🚰",
+        icon: "🔧",
         displayPhone: "+7 708 190 1709",
         rawPhone: "77081901709",
         labels: {
@@ -778,13 +778,12 @@
         .map((item) => {
           const lbl = item.labels[currentLang];
           const iconHtml = item.icon ? `<div class="icon-box">${item.icon}</div>` : "";
-          const roleHtml = lbl.role ? `<div class="role">${escapeHtml(lbl.role)}</div>` : "";
           return `
             <article class="card">
               <div class="card-head">
                 ${iconHtml}
                 <div>
-                  ${roleHtml}
+                  <div class="role">${escapeHtml(lbl.role)}</div>
                   <h2 class="name">${escapeHtml(lbl.name)}</h2>
                 </div>
               </div>
