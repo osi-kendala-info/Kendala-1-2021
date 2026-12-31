@@ -26,10 +26,12 @@
       --shadow: 0 14px 32px rgba(15, 23, 42, 0.07);
       --hero-bg: linear-gradient(135deg, #071e36 0%, #0f4c81 55%, #1d70b8 100%);
       --hero-shadow: 0 22px 44px rgba(10, 42, 74, 0.24);
-      --glow-1: rgba(29, 112, 184, 0.16);
-      --glow-2: rgba(22, 163, 74, 0.11);
-      --chip-bg: rgba(255, 255, 255, 0.85);
+      --glow-light: radial-gradient(circle at 85% 0%, rgba(29, 112, 184, 0.16), transparent 45%), radial-gradient(circle at 12% 8%, rgba(22, 163, 74, 0.11), transparent 40%);
+      --glow-dark: radial-gradient(circle at 85% 0%, rgba(59, 130, 246, 0.2), transparent 45%), radial-gradient(circle at 12% 8%, rgba(34, 197, 94, 0.12), transparent 40%);
+      --chip-bg: rgba(255, 255, 255, 0.88);
       --radius: 20px;
+      --theme-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --theme-dur: 0.42s;
     }
 
     body[data-theme="dark"] {
@@ -47,9 +49,7 @@
       --shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
       --hero-bg: linear-gradient(135deg, #06111f 0%, #0f2c4d 58%, #184775 100%);
       --hero-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
-      --glow-1: rgba(59, 130, 246, 0.2);
-      --glow-2: rgba(34, 197, 94, 0.12);
-      --chip-bg: rgba(17, 26, 39, 0.85);
+      --chip-bg: rgba(17, 26, 39, 0.88);
     }
 
     * {
@@ -61,16 +61,47 @@
     }
 
     body {
+      position: relative;
       margin: 0;
+      min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 85% 0%, var(--glow-1), transparent 45%),
-        radial-gradient(circle at 12% 8%, var(--glow-2), transparent 40%),
-        var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
-      transition: background 0.25s ease, color 0.2s ease;
+      overflow-x: hidden;
+      transition: background-color var(--theme-dur) var(--theme-ease), color 0.28s var(--theme-ease);
+    }
+
+    /* Композитные слои фона для плавного 60 FPS перехода без перерисовки градиентов */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      transform: translateZ(0);
+      will-change: opacity;
+      transition: opacity var(--theme-dur) var(--theme-ease);
+    }
+
+    body::before {
+      background: var(--glow-light);
+      opacity: 1;
+    }
+
+    body::after {
+      background: var(--glow-dark);
+      opacity: 0;
+    }
+
+    body[data-theme="dark"]::before {
+      opacity: 0;
+    }
+
+    body[data-theme="dark"]::after {
+      opacity: 1;
     }
 
     .container {
@@ -91,6 +122,7 @@
       border-radius: 26px;
       padding: 24px 22px;
       box-shadow: var(--hero-shadow);
+      transform: translateZ(0);
     }
 
     .hero::after {
@@ -159,7 +191,12 @@
       border-radius: 10px;
       cursor: pointer;
       touch-action: manipulation;
-      transition: background 0.18s ease, color 0.18s ease;
+      transition: transform 0.18s var(--theme-ease), background-color 0.22s var(--theme-ease), color 0.22s var(--theme-ease);
+    }
+
+    .theme-btn:active,
+    .lang-btn:active {
+      transform: scale(0.96);
     }
 
     .theme-btn.active,
@@ -201,6 +238,7 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
+      transition: background-color var(--theme-dur) var(--theme-ease), border-color var(--theme-dur) var(--theme-ease), box-shadow var(--theme-dur) var(--theme-ease);
     }
 
     .notice-left {
@@ -215,12 +253,14 @@
       font-size: 15.5px;
       font-weight: 750;
       color: var(--text);
+      transition: color var(--theme-dur) var(--theme-ease);
     }
 
     .notice-sub {
       font-size: 13px;
       color: var(--muted);
       margin-top: 3px;
+      transition: color var(--theme-dur) var(--theme-ease);
     }
 
     .notice-actions {
@@ -266,6 +306,7 @@
       font-size: 16px;
       box-shadow: var(--shadow);
       outline: none;
+      transition: background-color var(--theme-dur) var(--theme-ease), border-color 0.2s var(--theme-ease), color var(--theme-dur) var(--theme-ease);
     }
 
     .search-input:focus {
@@ -298,7 +339,7 @@
       white-space: nowrap;
       cursor: pointer;
       touch-action: manipulation;
-      transition: all 0.15s ease;
+      transition: background-color var(--theme-dur) var(--theme-ease), border-color var(--theme-dur) var(--theme-ease), color var(--theme-dur) var(--theme-ease);
     }
 
     .filter-chip.active {
@@ -332,7 +373,12 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transform: translateZ(0);
+      transition:
+        background-color var(--theme-dur) var(--theme-ease),
+        border-color var(--theme-dur) var(--theme-ease),
+        box-shadow var(--theme-dur) var(--theme-ease),
+        transform 0.22s var(--theme-ease);
     }
 
     .card::before {
@@ -397,6 +443,7 @@
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.01em;
+      transition: color var(--theme-dur) var(--theme-ease);
     }
 
     .contact-sub {
@@ -414,6 +461,7 @@
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 10px 12px;
+      transition: background-color var(--theme-dur) var(--theme-ease), border-color var(--theme-dur) var(--theme-ease);
     }
 
     .phone-text {
@@ -421,6 +469,7 @@
       font-weight: 750;
       font-variant-numeric: tabular-nums;
       color: var(--text);
+      transition: color var(--theme-dur) var(--theme-ease);
     }
 
     .copy-btn {
@@ -435,6 +484,7 @@
       border-radius: 9px;
       cursor: pointer;
       touch-action: manipulation;
+      transition: background-color var(--theme-dur) var(--theme-ease), border-color var(--theme-dur) var(--theme-ease), color var(--theme-dur) var(--theme-ease);
     }
 
     .actions {
@@ -454,7 +504,7 @@
       padding: 11px 12px;
       border-radius: 13px;
       touch-action: manipulation;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.16s var(--theme-ease), opacity 0.15s ease;
     }
 
     .btn:active {
@@ -487,13 +537,14 @@
       text-align: center;
       font-size: 12.5px;
       color: var(--muted);
+      transition: color var(--theme-dur) var(--theme-ease);
     }
 
     .toast {
       position: fixed;
       left: 50%;
       bottom: calc(20px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(20px);
+      transform: translate3d(-50%, 20px, 0);
       background: #0f172a;
       color: #fff;
       font-size: 13px;
@@ -502,7 +553,8 @@
       border-radius: 12px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      will-change: transform, opacity;
+      transition: opacity 0.22s var(--theme-ease), transform 0.26s var(--theme-ease);
       z-index: 50;
       max-width: calc(100vw - 32px);
       text-align: center;
@@ -510,7 +562,25 @@
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      body::before,
+      body::after,
+      .notice-card,
+      .search-input,
+      .filter-chip,
+      .card,
+      .phone-row,
+      .copy-btn,
+      .btn,
+      .theme-btn,
+      .lang-btn,
+      .toast {
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -637,9 +707,9 @@
         displayPhone: "+7 702 705 3666",
         rawPhone: "77027053666",
         labels: {
-          kk: { role: "Сантехниктер", name: "Тимур сантехник" },
-          ru: { role: "Сантехники", name: "Тимур сантехник" },
-          en: { role: "Plumbers", name: "Timur (Plumber)" }
+          kk: { role: "Сантехниктер", name: "Тимур" },
+          ru: { role: "Сантехники", name: "Тимур" },
+          en: { role: "Plumbers", name: "Timur" }
         }
       },
       {
@@ -650,9 +720,9 @@
         displayPhone: "+7 708 190 1709",
         rawPhone: "77081901709",
         labels: {
-          kk: { role: "Сантехниктер", name: "Бауыржан сантехник" },
-          ru: { role: "Сантехники", name: "Бауыржан сантехник" },
-          en: { role: "Plumbers", name: "Bauyrzhan (Plumber)" }
+          kk: { role: "Сантехниктер", name: "Бауыржан" },
+          ru: { role: "Сантехники", name: "Бауыржан" },
+          en: { role: "Plumbers", name: "Bauyrzhan" }
         }
       },
       {
@@ -811,6 +881,16 @@
       }
     }
 
+    function applyThemeVisuals() {
+      document.body.dataset.theme = currentTheme;
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", currentTheme === "dark" ? "#080d14" : "#0f4c81");
+      }
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === currentTheme);
+      });
+    }
+
     function renderFilters(t) {
       const keys = Object.keys(t.filters);
       filtersEl.innerHTML = keys
@@ -842,10 +922,7 @@
       const t = UI[currentLang];
       document.documentElement.lang = t.htmlLang;
       document.title = t.title;
-      document.body.dataset.theme = currentTheme;
-      if (themeColorMeta) {
-        themeColorMeta.setAttribute("content", currentTheme === "dark" ? "#080d14" : "#0f4c81");
-      }
+      applyThemeVisuals();
 
       document.getElementById("badgeText").textContent = t.badge;
       document.getElementById("orgTitle").textContent = t.title;
@@ -864,10 +941,6 @@
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
-
-      document.querySelectorAll(".theme-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.theme === currentTheme);
       });
 
       renderFilters(t);
@@ -927,7 +1000,7 @@
       btn.addEventListener("click", () => {
         currentTheme = btn.dataset.theme;
         storageSet("kendala_theme", currentTheme);
-        render();
+        requestAnimationFrame(applyThemeVisuals);
       });
     });
 
