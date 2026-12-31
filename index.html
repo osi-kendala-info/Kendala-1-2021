@@ -13,43 +13,53 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #eef3f9;
-      --surface: #ffffff;
-      --surface-soft: #f4f7fb;
-      --text: #0f172a;
-      --muted: #5a697e;
-      --border: #dce5f0;
+      --bg: #e9eff6;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-soft: #f2f6fb;
+      --text: #0b1320;
+      --muted: #55657d;
+      --border: rgba(15, 23, 42, 0.1);
       --accent: #0f4c81;
       --accent-dark: #0a355b;
-      --wa: #16a34a;
-      --wa-dark: #15803d;
-      --shadow: 0 14px 32px rgba(15, 23, 42, 0.07);
-      --hero-bg: linear-gradient(135deg, #071e36 0%, #0f4c81 55%, #1d70b8 100%);
-      --hero-shadow: 0 22px 44px rgba(10, 42, 74, 0.24);
-      --glow-light: radial-gradient(circle at 85% 0%, rgba(29, 112, 184, 0.16), transparent 45%), radial-gradient(circle at 12% 8%, rgba(22, 163, 74, 0.11), transparent 40%);
-      --glow-dark: radial-gradient(circle at 85% 0%, rgba(59, 130, 246, 0.2), transparent 45%), radial-gradient(circle at 12% 8%, rgba(34, 197, 94, 0.12), transparent 40%);
-      --chip-bg: rgba(255, 255, 255, 0.88);
-      --radius: 20px;
+      --btn-black: #0c0f14;
+      --btn-black-hover: #1b222e;
+      --btn-black-border: rgba(255, 255, 255, 0.14);
+      --btn-black-text: #ffffff;
+      --shadow: 0 18px 38px rgba(11, 19, 32, 0.08);
+      --hero-bg: linear-gradient(135deg, #061729 0%, #0d3f6b 52%, #16609e 100%);
+      --hero-shadow: 0 26px 52px rgba(6, 23, 41, 0.28);
+      --glow-light:
+        radial-gradient(circle at 86% 4%, rgba(22, 96, 158, 0.18), transparent 46%),
+        radial-gradient(circle at 10% 10%, rgba(12, 15, 20, 0.09), transparent 42%);
+      --glow-dark:
+        radial-gradient(circle at 86% 4%, rgba(56, 189, 248, 0.18), transparent 46%),
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.14), transparent 42%);
+      --grid-line: rgba(15, 23, 42, 0.035);
+      --chip-bg: rgba(255, 255, 255, 0.84);
+      --radius: 22px;
       --theme-ease: cubic-bezier(0.22, 1, 0.36, 1);
       --theme-dur: 0.42s;
     }
 
     body[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #080d14;
-      --surface: #111a27;
-      --surface-soft: #182436;
-      --text: #f3f7fc;
-      --muted: #9eb0c8;
-      --border: #25364d;
-      --accent: #3b82f6;
-      --accent-dark: #2563eb;
-      --wa: #22c55e;
-      --wa-dark: #16a34a;
-      --shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
-      --hero-bg: linear-gradient(135deg, #06111f 0%, #0f2c4d 58%, #184775 100%);
-      --hero-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
-      --chip-bg: rgba(17, 26, 39, 0.88);
+      --bg: #070b11;
+      --surface: rgba(17, 25, 38, 0.92);
+      --surface-soft: #162133;
+      --text: #f4f7fb;
+      --muted: #98abc4;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --btn-black: #05070a;
+      --btn-black-hover: #141a24;
+      --btn-black-border: rgba(255, 255, 255, 0.18);
+      --btn-black-text: #f8fafc;
+      --shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+      --hero-bg: linear-gradient(135deg, #050c16 0%, #0d2642 56%, #143b63 100%);
+      --hero-shadow: 0 26px 52px rgba(0, 0, 0, 0.65);
+      --grid-line: rgba(148, 163, 184, 0.045);
+      --chip-bg: rgba(17, 25, 38, 0.88);
     }
 
     * {
@@ -67,13 +77,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       transition: background-color var(--theme-dur) var(--theme-ease), color 0.28s var(--theme-ease);
     }
 
-    /* Композитные слои фона для плавного 60 FPS перехода без перерисовки градиентов */
+    /* Композитные слои фона для плавного 60 FPS перехода темы */
     body::before,
     body::after {
       content: "";
@@ -87,12 +97,20 @@
     }
 
     body::before {
-      background: var(--glow-light);
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        var(--glow-light);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
       opacity: 1;
     }
 
     body::after {
-      background: var(--glow-dark);
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        var(--glow-dark);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
       opacity: 0;
     }
 
@@ -105,12 +123,12 @@
     }
 
     .container {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       padding:
         max(18px, env(safe-area-inset-top))
         max(14px, env(safe-area-inset-right))
-        calc(48px + env(safe-area-inset-bottom))
+        calc(54px + env(safe-area-inset-bottom))
         max(14px, env(safe-area-inset-left));
     }
 
@@ -119,21 +137,22 @@
       overflow: hidden;
       background: var(--hero-bg);
       color: #fff;
-      border-radius: 26px;
-      padding: 24px 22px;
+      border-radius: 28px;
+      padding: 26px 24px;
       box-shadow: var(--hero-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       transform: translateZ(0);
     }
 
     .hero::after {
       content: "";
       position: absolute;
-      right: -60px;
-      bottom: -70px;
-      width: 220px;
-      height: 220px;
+      right: -70px;
+      bottom: -80px;
+      width: 240px;
+      height: 240px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
       pointer-events: none;
     }
 
@@ -147,6 +166,13 @@
       flex-wrap: wrap;
     }
 
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .badge {
       display: inline-flex;
       align-items: center;
@@ -154,11 +180,22 @@
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.02em;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.24);
       padding: 6px 13px;
       border-radius: 999px;
       backdrop-filter: blur(8px);
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(5, 9, 15, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 11px;
+      border-radius: 999px;
     }
 
     .controls {
@@ -171,9 +208,9 @@
     .theme-switch,
     .lang-switch {
       display: inline-flex;
-      background: rgba(6, 20, 36, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 13px;
+      background: rgba(5, 14, 26, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
       padding: 3px;
       gap: 2px;
     }
@@ -202,18 +239,18 @@
     .theme-btn.active,
     .lang-btn.active {
       background: #ffffff;
-      color: #08233d;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      color: #071728;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
 
     h1 {
       position: relative;
       z-index: 1;
-      margin: 16px 0 6px;
-      font-size: clamp(24px, 5vw, 33px);
-      line-height: 1.15;
+      margin: 18px 0 6px;
+      font-size: clamp(25px, 5vw, 35px);
+      line-height: 1.13;
       font-weight: 850;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
     }
 
     .subtitle {
@@ -222,16 +259,17 @@
       margin: 0;
       color: rgba(255, 255, 255, 0.9);
       font-size: 14.5px;
-      max-width: 60ch;
+      max-width: 62ch;
     }
 
     .notice-card {
       margin-top: 14px;
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-left: 5px solid #0ea5e9;
+      border-left: 5px solid #0284c7;
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 17px 19px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -276,15 +314,22 @@
       justify-content: center;
       gap: 6px;
       text-decoration: none;
-      background: linear-gradient(135deg, var(--accent), #1d70b8);
-      color: #fff;
+      background: var(--btn-black);
+      border: 1px solid var(--btn-black-border);
+      color: var(--btn-black-text);
       font-size: 13.5px;
       font-weight: 700;
-      padding: 10px 15px;
+      padding: 10px 16px;
       border-radius: 12px;
       white-space: nowrap;
       touch-action: manipulation;
-      box-shadow: 0 8px 18px rgba(15, 76, 129, 0.22);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+      transition: transform 0.16s var(--theme-ease), background-color 0.18s var(--theme-ease);
+    }
+
+    .notice-link:hover {
+      background: var(--btn-black-hover);
+      transform: translateY(-1px);
     }
 
     .toolbar {
@@ -298,10 +343,11 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      padding: 14px 16px;
-      border-radius: 15px;
+      padding: 14px 17px;
+      border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--surface);
+      backdrop-filter: blur(12px);
       color: var(--text);
       font-size: 16px;
       box-shadow: var(--shadow);
@@ -334,7 +380,7 @@
       color: var(--text);
       font-size: 12.5px;
       font-weight: 700;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
@@ -343,8 +389,8 @@
     }
 
     .filter-chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--btn-black);
+      border-color: var(--btn-black-border);
       color: #fff;
     }
 
@@ -365,20 +411,25 @@
       position: relative;
       overflow: hidden;
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 19px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 15px;
       transform: translateZ(0);
       transition:
         background-color var(--theme-dur) var(--theme-ease),
         border-color var(--theme-dur) var(--theme-ease),
         box-shadow var(--theme-dur) var(--theme-ease),
         transform 0.22s var(--theme-ease);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
     }
 
     .card::before {
@@ -391,18 +442,20 @@
       background: var(--card-accent, var(--accent));
     }
 
-    .card[data-tone="gold"] { --card-accent: #d97706; --tag-bg: rgba(217, 119, 6, 0.12); --tag-fg: #b45309; }
-    .card[data-tone="sky"] { --card-accent: #0284c7; --tag-bg: rgba(2, 132, 199, 0.12); --tag-fg: #0369a1; }
-    .card[data-tone="indigo"] { --card-accent: #4f46e5; --tag-bg: rgba(79, 70, 229, 0.12); --tag-fg: #4338ca; }
-    .card[data-tone="teal"] { --card-accent: #0d9488; --tag-bg: rgba(13, 148, 136, 0.12); --tag-fg: #0f766e; }
-    .card[data-tone="amber"] { --card-accent: #ea580c; --tag-bg: rgba(234, 88, 12, 0.12); --tag-fg: #c2410c; }
-    .card[data-tone="slate"] { --card-accent: #475569; --tag-bg: rgba(71, 85, 105, 0.14); --tag-fg: #334155; }
+    .card[data-tone="gold"] { --card-accent: #d97706; --tag-bg: rgba(217, 119, 6, 0.13); --tag-fg: #b45309; }
+    .card[data-tone="sky"] { --card-accent: #0284c7; --tag-bg: rgba(2, 132, 199, 0.13); --tag-fg: #0369a1; }
+    .card[data-tone="indigo"] { --card-accent: #4f46e5; --tag-bg: rgba(79, 70, 229, 0.13); --tag-fg: #4338ca; }
+    .card[data-tone="teal"] { --card-accent: #0d9488; --tag-bg: rgba(13, 148, 136, 0.13); --tag-fg: #0f766e; }
+    .card[data-tone="amber"] { --card-accent: #ea580c; --tag-bg: rgba(234, 88, 12, 0.13); --tag-fg: #c2410c; }
+    .card[data-tone="rose"] { --card-accent: #e11d48; --tag-bg: rgba(225, 29, 72, 0.13); --tag-fg: #be123c; }
+    .card[data-tone="slate"] { --card-accent: #475569; --tag-bg: rgba(71, 85, 105, 0.15); --tag-fg: #334155; }
 
     body[data-theme="dark"] .card[data-tone="gold"] { --tag-fg: #fbbf24; }
     body[data-theme="dark"] .card[data-tone="sky"] { --tag-fg: #38bdf8; }
     body[data-theme="dark"] .card[data-tone="indigo"] { --tag-fg: #a5b4fc; }
     body[data-theme="dark"] .card[data-tone="teal"] { --tag-fg: #2dd4bf; }
     body[data-theme="dark"] .card[data-tone="amber"] { --tag-fg: #fb923c; }
+    body[data-theme="dark"] .card[data-tone="rose"] { --tag-fg: #fb7185; }
     body[data-theme="dark"] .card[data-tone="slate"] { --tag-fg: #cbd5e1; }
 
     .card-head {
@@ -421,7 +474,7 @@
       display: grid;
       place-items: center;
       font-size: 22px;
-      border: 1px solid rgba(128, 128, 128, 0.14);
+      border: 1px solid rgba(128, 128, 128, 0.16);
     }
 
     .role-pill {
@@ -442,7 +495,7 @@
       font-size: 18px;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       transition: color var(--theme-dur) var(--theme-ease);
     }
 
@@ -497,28 +550,136 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 750;
-      padding: 11px 12px;
+      padding: 11.5px 12px;
       border-radius: 13px;
       touch-action: manipulation;
-      transition: transform 0.16s var(--theme-ease), opacity 0.15s ease;
+      transition: transform 0.16s var(--theme-ease), background-color 0.18s var(--theme-ease), box-shadow 0.18s var(--theme-ease);
     }
 
     .btn:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
-    .btn-call {
-      background: linear-gradient(135deg, var(--accent), #1d70b8);
-      color: #fff;
-    }
-
+    .btn-call,
     .btn-wa {
-      background: linear-gradient(135deg, var(--wa), #15803d);
+      background: var(--btn-black);
+      color: var(--btn-black-text);
+      border: 1px solid var(--btn-black-border);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-call:hover,
+    .btn-wa:hover {
+      background: var(--btn-black-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Плашка помощи внизу сайта */
+    .help-panel {
+      margin-top: 22px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: background-color var(--theme-dur) var(--theme-ease), border-color var(--theme-dur) var(--theme-ease);
+    }
+
+    .help-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .help-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--btn-black);
       color: #fff;
+    }
+
+    .help-title {
+      margin: 8px 0 3px;
+      font-size: 19px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+
+    .help-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .faq-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 660px) {
+      .faq-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .faq-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 14px;
+      transition: background-color var(--theme-dur) var(--theme-ease), border-color var(--theme-dur) var(--theme-ease);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 750;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-body {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
     }
 
     .empty {
@@ -533,7 +694,7 @@
     }
 
     .footer {
-      margin-top: 24px;
+      margin-top: 22px;
       text-align: center;
       font-size: 12.5px;
       color: var(--muted);
@@ -545,8 +706,9 @@
       left: 50%;
       bottom: calc(20px + env(safe-area-inset-bottom));
       transform: translate3d(-50%, 20px, 0);
-      background: #0f172a;
+      background: #05070a;
       color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 13px;
       font-weight: 650;
       padding: 10px 16px;
@@ -578,6 +740,8 @@
       .btn,
       .theme-btn,
       .lang-btn,
+      .help-panel,
+      .faq-item,
       .toast {
         transition: none !important;
       }
@@ -588,7 +752,10 @@
   <main class="container">
     <section class="hero">
       <div class="hero-top">
-        <span class="badge" id="badgeText">Справочник жителей</span>
+        <div class="hero-meta">
+          <span class="badge" id="badgeText">Справочник жителей</span>
+          <span class="count-pill" id="countPill">9 контактов</span>
+        </div>
         <div class="controls">
           <div class="theme-switch" role="group" aria-label="Theme selector">
             <button type="button" class="theme-btn active" data-theme="light" id="themeLightBtn">☀️ День</button>
@@ -602,12 +769,12 @@
         </div>
       </div>
       <h1 id="orgTitle">ОСИ «Кеңдала 1-2021»</h1>
-      <p class="subtitle" id="orgSubtitle">Быстрая связь с председателем, аварийными службами и мастерами дома.</p>
+      <p class="subtitle" id="orgSubtitle">Быстрая связь с председателем, аварийными службами, мастерами дома и поддержкой.</p>
     </section>
 
     <section class="notice-card" aria-label="Hot water readings">
       <div class="notice-left">
-        <div class="icon-box" style="--tag-bg: rgba(14, 165, 233, 0.14); --tag-fg: #0284c7;">🎛️</div>
+        <div class="icon-box" style="--tag-bg: rgba(2, 132, 199, 0.14); --tag-fg: #0284c7;">🎛️</div>
         <div>
           <div class="notice-title" id="gvsTitle">Показание ГВС передается по ссылке АО «Астана - Теплотранзит»</div>
           <div class="notice-sub" id="gvsSub">Онлайн-передача показаний горячего водоснабжения</div>
@@ -638,6 +805,17 @@
     <section id="cardsGrid" class="grid" aria-live="polite"></section>
     <div id="emptyState" class="empty"></div>
 
+    <section class="help-panel" aria-label="Resident help guide">
+      <div class="help-header">
+        <div>
+          <span class="help-kicker" id="helpKicker">Помощь жителям</span>
+          <h2 class="help-title" id="helpTitle">Как быстро разобраться в справочнике</h2>
+          <p class="help-desc" id="helpDesc">Короткие ответы на частые вопросы, чтобы вы сразу знали, куда обратиться.</p>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
     <footer class="footer" id="footerNote">ОСИ «Кеңдала 1-2021» • Актуальные контакты жителей</footer>
   </main>
 
@@ -651,13 +829,26 @@
         id: "chairman",
         category: "board",
         tone: "gold",
-        icon: "",
+        icon: "👑",
         displayPhone: "+77066090979",
         rawPhone: "77066090979",
         labels: {
           kk: { role: "Төраға", name: "Мөлдір" },
           ru: { role: "Председатель", name: "Мөлдір" },
           en: { role: "Chairman", name: "Мөлдір" }
+        }
+      },
+      {
+        id: "support",
+        category: "support",
+        tone: "rose",
+        icon: "🎧",
+        displayPhone: "+77066090979",
+        rawPhone: "77066090979",
+        labels: {
+          kk: { role: "Қолдау қызметі", name: "ОСИ көмек желісі" },
+          ru: { role: "Служба поддержки", name: "Линия помощи ОСИ" },
+          en: { role: "Support Desk", name: "OSI Support Line" }
         }
       },
       {
@@ -757,58 +948,145 @@
       kk: {
         htmlLang: "kk",
         badge: "Тұрғындар анықтамалығы",
+        countSuffix: "байланыс",
         title: "ОСИ «Кеңдала 1-2021»",
-        subtitle: "Төрағамен, қызметтермен және шеберлермен жедел байланыс.",
+        subtitle: "Төрағамен, қызметтермен, шеберлермен және қолдау тобымен жедел байланыс.",
         themeLight: "☀️ Күндіз",
         themeDark: "🌙 Түн",
         gvsTitle: "ЫС көрсеткіші «Астана - Теплотранзит» АҚ сілтемесі арқылы беріледі",
         gvsSub: "Ыстық су есептегішін онлайн тапсыру",
         gvsLink: "Сілтемеге өту ↗",
         searchPlaceholder: "Қызмет, маман немесе нөмір бойынша іздеу...",
-        filters: { all: "Барлығы", board: "Басқару", plumbing: "Сантехника", engineering: "Инженерия", security: "Қауіпсіздік" },
+        filters: {
+          all: "Барлығы",
+          support: "Қолдау",
+          board: "Басқару",
+          plumbing: "Сантехника",
+          engineering: "Инженерия",
+          security: "Қауіпсіздік"
+        },
         call: "Қоңырау",
         whatsapp: "WhatsApp",
         copy: "Көшіру",
         copied: "Көшірілді",
         empty: "Сұраныс бойынша ештеңе табылмады.",
+        helpKicker: "Тұрғындарға көмек",
+        helpTitle: "Анықтамалықпен қалай қолдануға болады",
+        helpDesc: "Қызметтерге қатысты сұрақ туындаса, төмендегі нұсқаулықты қараңыз.",
+        faq: [
+          {
+            q: "Су ақса немесе құбыр бітелсе, кімге хабарласамын?",
+            a: "«Сантехника» бөліміндегі Тимурға немесе Бауыржанға тікелей қоңырау шалыңыз не WhatsApp-қа жазыңыз."
+          },
+          {
+            q: "Ыстық су есептегішін қалай тапсырамын?",
+            a: "Жоғарыдағы «Сілтемеге өту» батырмасы арқылы «Астана - Теплотранзит» АҚ формасын ашыңыз."
+          },
+          {
+            q: "Лифт тоқтап қалса немесе жарық сөнсе не істеу керек?",
+            a: "Лифт диспетчеріне немесе электрик Владимирге хабарласыңыз. Нөмірді бір түртумен көшіруге болады."
+          },
+          {
+            q: "Қолдау қызметіне қандай сұрақпен жазуға болады?",
+            a: "Анықтамалықтағы қате, жаңа маман қосу немесе ортақ мәселелер бойынша «Қолдау қызметі» карточкасына жазыңыз."
+          }
+        ],
         footer: "ОСИ «Кеңдала 1-2021» • Тұрғындарға арналған байланыс тізімі"
       },
       ru: {
         htmlLang: "ru",
         badge: "Справочник жителей",
+        countSuffix: "контактов",
         title: "ОСИ «Кеңдала 1-2021»",
-        subtitle: "Быстрая связь с председателем, аварийными службами и мастерами дома.",
+        subtitle: "Быстрая связь с председателем, службами, мастерами дома и поддержкой.",
         themeLight: "☀️ День",
         themeDark: "🌙 Ночь",
         gvsTitle: "Показание ГВС передается по ссылке АО «Астана - Теплотранзит»",
         gvsSub: "Онлайн-передача показаний горячего водоснабжения",
         gvsLink: "Открыть форму ↗",
         searchPlaceholder: "Поиск по службе, мастеру или номеру...",
-        filters: { all: "Все", board: "Руководство", plumbing: "Сантехника", engineering: "Инженерия", security: "Безопасность" },
+        filters: {
+          all: "Все",
+          support: "Поддержка",
+          board: "Руководство",
+          plumbing: "Сантехника",
+          engineering: "Инженерия",
+          security: "Безопасность"
+        },
         call: "Позвонить",
         whatsapp: "WhatsApp",
         copy: "Копировать",
         copied: "Скопировано",
         empty: "По вашему запросу ничего не найдено.",
+        helpKicker: "Помощь жителям",
+        helpTitle: "Как быстро разобраться в сайте",
+        helpDesc: "Если возникли вопросы к службам или нужно найти нужный номер — откройте подсказку ниже.",
+        faq: [
+          {
+            q: "Протечка или засор — кому звонить в первую очередь?",
+            a: "Выберите фильтр «Сантехника» и напишите или позвоните Тимуру или Бауыржану. Для срочных общих вопросов используйте «Службу поддержки»."
+          },
+          {
+            q: "Куда передавать показания ГВС?",
+            a: "Нажмите «Открыть форму» в блоке выше — откроется страница АО «Астана - Теплотранзит». Ссылку можно скопировать в один клик."
+          },
+          {
+            q: "Проблемы с лифтом, домофоном, камерами или электрикой",
+            a: "В карточках «Инженерия» и «Безопасность» собраны прямые номера диспетчера лифта, электрика Владимира, домофона, Рустема и участкового."
+          },
+          {
+            q: "Заметили неактуальный номер или есть вопрос по дому?",
+            a: "Свяжитесь со «Службой поддержки» или председателем Мөлдір через чёрные кнопки «Позвонить» или «WhatsApp»."
+          }
+        ],
         footer: "ОСИ «Кеңдала 1-2021» • Актуальные контакты жителей"
       },
       en: {
         htmlLang: "en",
         badge: "Resident Directory",
+        countSuffix: "contacts",
         title: "OSI «Kendala 1-2021»",
-        subtitle: "Quick contact list for the chairman, maintenance, and technicians.",
+        subtitle: "Quick contact list for the chairman, technicians, services, and support.",
         themeLight: "☀️ Day",
         themeDark: "🌙 Night",
         gvsTitle: "Hot water readings are submitted via JSC «Astana - Teplotransit»",
         gvsSub: "Online hot water meter submission link",
         gvsLink: "Open form ↗",
         searchPlaceholder: "Search by service, specialist, or phone number...",
-        filters: { all: "All", board: "Management", plumbing: "Plumbing", engineering: "Engineering", security: "Security" },
+        filters: {
+          all: "All",
+          support: "Support",
+          board: "Management",
+          plumbing: "Plumbing",
+          engineering: "Engineering",
+          security: "Security"
+        },
         call: "Call",
         whatsapp: "WhatsApp",
         copy: "Copy",
         copied: "Copied",
         empty: "No matching contacts found.",
+        helpKicker: "Resident Help",
+        helpTitle: "How to use this directory",
+        helpDesc: "Quick answers to help you reach the right service without guessing.",
+        faq: [
+          {
+            q: "Leak or clogged pipe — who should I contact?",
+            a: "Open the «Plumbing» filter to call or message Timur or Bauyrzhan, or use «Support Desk» for general coordination."
+          },
+          {
+            q: "Where do I submit hot water readings?",
+            a: "Use «Open form» in the notice card above to go directly to JSC «Astana - Teplotransit»."
+          },
+          {
+            q: "Elevator, intercom, CCTV, or power issues",
+            a: "Use the «Engineering» and «Security» cards for direct calls, WhatsApp messages, or one-tap copying."
+          },
+          {
+            q: "Need to report an outdated number or ask a question?",
+            a: "Reach out to «Support Desk» or Chairman Мөлдір using the black Call or WhatsApp buttons."
+          }
+        ],
         footer: "OSI «Kendala 1-2021» • Resident contact directory"
       }
     };
@@ -837,6 +1115,7 @@
 
     const gridEl = document.getElementById("cardsGrid");
     const filtersEl = document.getElementById("filtersBar");
+    const faqListEl = document.getElementById("faqList");
     const emptyEl = document.getElementById("emptyState");
     const searchEl = document.getElementById("searchInput");
     const toastEl = document.getElementById("toast");
@@ -884,7 +1163,7 @@
     function applyThemeVisuals() {
       document.body.dataset.theme = currentTheme;
       if (themeColorMeta) {
-        themeColorMeta.setAttribute("content", currentTheme === "dark" ? "#080d14" : "#0f4c81");
+        themeColorMeta.setAttribute("content", currentTheme === "dark" ? "#070b11" : "#0d3f6b");
       }
       document.querySelectorAll(".theme-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.theme === currentTheme);
@@ -898,6 +1177,19 @@
           const active = key === currentCategory ? "active" : "";
           return `<button type="button" class="filter-chip ${active}" data-cat="${escapeHtml(key)}">${escapeHtml(t.filters[key])}</button>`;
         })
+        .join("");
+    }
+
+    function renderFaq(t) {
+      faqListEl.innerHTML = t.faq
+        .map(
+          (item, idx) => `
+            <details class="faq-item" ${idx === 0 ? "open" : ""}>
+              <summary>${escapeHtml(item.q)}</summary>
+              <p class="faq-body">${escapeHtml(item.a)}</p>
+            </details>
+          `
+        )
         .join("");
     }
 
@@ -925,6 +1217,7 @@
       applyThemeVisuals();
 
       document.getElementById("badgeText").textContent = t.badge;
+      document.getElementById("countPill").textContent = `${CONTACTS.length} ${t.countSuffix}`;
       document.getElementById("orgTitle").textContent = t.title;
       document.getElementById("orgSubtitle").textContent = t.subtitle;
       document.getElementById("themeLightBtn").textContent = t.themeLight;
@@ -935,6 +1228,9 @@
       document.getElementById("gvsLink").href = GVS_URL;
       document.getElementById("copyGvsBtn").textContent = t.copy;
       document.getElementById("copyGvsBtn").setAttribute("data-copy", GVS_URL);
+      document.getElementById("helpKicker").textContent = t.helpKicker;
+      document.getElementById("helpTitle").textContent = t.helpTitle;
+      document.getElementById("helpDesc").textContent = t.helpDesc;
       document.getElementById("footerNote").textContent = t.footer;
       searchEl.placeholder = t.searchPlaceholder;
       emptyEl.textContent = t.empty;
@@ -944,6 +1240,7 @@
       });
 
       renderFilters(t);
+      renderFaq(t);
 
       const q = searchEl.value.trim().toLowerCase();
       const filtered = CONTACTS.filter((item) => {
